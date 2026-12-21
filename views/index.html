@@ -173,7 +173,7 @@
           data.allshares = data.all.group().addReduceSum("product_like")
           var d = data.allshares.ds().all().out()
           if (d && d[0] && d[0].value) {
-            $("#totProductLike").append(d[0].value)
+            $("#totProductLike").append($("<span>").text(d[0].value))
           }
         }
       });

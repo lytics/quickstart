@@ -14,7 +14,15 @@ Setup the express web app config/settings:
   - views, templating, directories 
 */
 //app.use(express.static(__dirname + '/'));
+// Express 2.5 always sets X-Powered-By in its first middleware and never reads this
+// setting, so the header is also removed by hand; the setting covers newer Express.
+app.disable('x-powered-by');
+
 app.configure(function(){
+  app.use(function(req, res, next){
+    res.removeHeader('X-Powered-By');
+    next();
+  });
   app.use(express.static(__dirname + '/bootstrap'));
   app.use(express.static(__dirname + '/css'));
   app.use(express.static(__dirname + '/images'));
